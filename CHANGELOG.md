@@ -2,7 +2,9 @@
 
 All notable changes to the VMA extension are listed here.
 
-## [Unreleased]
+## [0.1.6] — 2026-12-19
+
+*VMA 2.6 – 2.7.0*: `.vas` projects, `.turbo_check` and UPIC pictures.
 
 ### Added
 - **`.vas` projects, read-only**: *VMA: Open .vas Project as VMA Source* (editor title button on a `.vas`
