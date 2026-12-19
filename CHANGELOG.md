@@ -10,6 +10,10 @@ All notable changes to the VMA extension are listed here.
   highlighting, outline and folding. The source is the project's `expertText` when it has one, else its `program`
   blocks converted one line each, in order (`GROUP` / `ENDGROUP` as `.region` / `.endregion`). The view refreshes
   when the `.vas` changes; the build commands refuse it (it is not a file on disk).
+- The UPIC macros of VMA 2.7: `.upic_load "picture.upic"` (a directive with a picture file), `.upic_palette`,
+  `.upic_init [shift]` and `.upic_show` (library macros) are highlighted, have snippets (`upic` inserts a whole
+  program) and are read from `.vas` projects.
+- `.turbo_check` (VMA 2.6) is highlighted and has a snippet.
 
 ## [0.1.5] — 2026-11-13
 

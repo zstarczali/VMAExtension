@@ -464,6 +464,47 @@
     "body": [".u64_palette_reset"],
     "description": "Restore the palette set in the Ultimate 64 / C64U menu"
   },
+  ".turbo_check": {
+    "prefix": ".turbo_check",
+    "body": [".turbo_check"],
+    "description": "Is the Ultimate 64 / C64U turbo running? A=1, Z=0: yes (BNE), A=0, Z=1: no (BEQ)"
+  },
+  ".upic_load": {
+    "prefix": ".upic_load",
+    "body": [".upic_load \"${1:picture.upic}\""],
+    "description": "Put a UPIC picture (320x200, 16 colours on every pixel) at $2000-$BFFF; C64 Ultimate at 64 MHz"
+  },
+  ".upic_palette": {
+    "prefix": ".upic_palette",
+    "body": [".upic_palette"],
+    "description": "Send the UPIC picture's own colours to the Ultimate; before .upic_init"
+  },
+  ".upic_init": {
+    "prefix": ".upic_init",
+    "body": [".upic_init$0"],
+    "description": "Set up the UPIC display: C=1 without 64 MHz (BCS). Optional: horizontal shift in cycles. Uses $1000-$1AFF"
+  },
+  ".upic_show": {
+    "prefix": ".upic_show",
+    "body": [".upic_show"],
+    "description": "Draw one frame of the UPIC picture; call it every frame"
+  },
+  "UPIC picture program": {
+    "prefix": "upic",
+    "body": [
+      ".upic_palette",
+      ".upic_init",
+      "    bcs ${1:no_turbo}",
+      "${2:main}:",
+      "    .upic_show",
+      "    $0",
+      "    jmp ${2:main}",
+      "${1:no_turbo}:",
+      "    rts",
+      ".upic_load \"${3:picture.upic}\""
+    ],
+    "description": "Show a UPIC picture on a C64 Ultimate at 64 MHz"
+  },
   ".turbo_enable": {
     "prefix": ".turbo_enable",
     "body": [".turbo_enable ${1|on,off|}"],

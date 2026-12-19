@@ -59,6 +59,7 @@ function blockToLine(b: Block): string {
     if (b.isAlignMacro) { return `.align ${str(b.rawOperand, '64')}`; }
     if (b.isIncBinMacro && b.incBinLevel) { return `.level "${str(b.incBinFileName, 'level.bin')}"`; }
     if (b.isIncBinMacro && b.incBinU64Pal) { return `.u64_palette "${str(b.incBinFileName, 'palette.vpl')}"`; }
+    if (b.isIncBinMacro && b.incBinUpic) { return `.upic_load "${str(b.incBinFileName, 'picture.upic')}"`; }
     if (b.isIncBinMacro && b.incBinKoala) { return `.koala "${str(b.incBinFileName, 'picture.koa')}"`; }
     if (b.isIncBinMacro) {
         const a = str(b.incBinAddress);
@@ -66,6 +67,10 @@ function blockToLine(b: Block): string {
     }
     if (b.isUciPaletteColorMacro) { return `.u64_palette_color ${str(b.rawOperand, '6, $3050C0').trim()}`; }
     if (b.isUciPaletteResetMacro) { return '.u64_palette_reset'; }
+    if (b.isUpicInitMacro) { return `.upic_init ${str(b.rawOperand, '')}`.trim(); }
+    if (b.isUpicPaletteMacro) { return '.upic_palette'; }
+    if (b.isUpicShowMacro) { return '.upic_show'; }
+    if (b.isTurboCheckMacro) { return '.turbo_check'; }
     if (b.isCharsetMacro) { return `.charset ${str(b.charsetMode, 'lower')}`; }
     if (b.isCharDefMacro) { return `.chardef ${addr(b.charDefBase, '3800')}, ${str(b.charDefIndex, '0')}, ${hexList(b.rawOperand, b.base)}`; }
     if (b.isTableMacro) { return `.table ${str(b.tableName, 'table1')}${b.tableAddress ? ' ' + hex(b.tableAddress, '') : ''}`; }
